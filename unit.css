@@ -40,7 +40,6 @@
     color: var(--text-color);
 }
 
-/* Вкладки */
 .unit-tabs {
     display: flex;
     gap: 5px;
@@ -79,7 +78,6 @@
     min-height: 500px;
 }
 
-/* Словарик */
 .vocab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; align-items: start; width: 100%; }
 .vocab-item { background: var(--bg-color); border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden; cursor: pointer; position: relative; display: flex; flex-direction: column; transition: border-color 0.3s, box-shadow 0.3s; }
 .vocab-item:hover { border-color: var(--primary); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
@@ -95,7 +93,6 @@
 .vocab-def { font-size: 15px; color: var(--text-color); line-height: 1.5; margin-top: 15px; font-style: italic; }
 .vocab-def-trans { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-top: 10px; }
 
-/* Тест */
 .vocab-list.test-mode { display: block; width: 100%; }
 .test-container { max-width: 700px; margin: 0 auto; background: var(--bg-color); padding: 40px; border-radius: 20px; border: 1px solid var(--border-color); }
 .test-header { text-align: center; margin-bottom: 30px; }
@@ -134,7 +131,6 @@
     margin: 0;
 }
 
-/* --- ЧТЕНИЕ --- */
 .reading-container { max-width: 800px; margin: 0 auto; }
 .reading-title { font-size: 28px; font-weight: 800; color: var(--text-color); margin-bottom: 20px; text-align: center; }
 
@@ -201,7 +197,6 @@
 .order-result.success { color: #10b981; }
 .order-result.error { color: #ef4444; }
 
-/* True/False */
 .tf-item { padding: 20px 0; border-bottom: 1px solid var(--border-color); }
 .tf-item:last-child { border-bottom: none; }
 .tf-statement { font-size: 16px; color: var(--text-color); line-height: 1.5; margin-bottom: 15px; font-weight: 600; }
@@ -215,7 +210,6 @@
 .tf-feedback.correct { color: #10b981; }
 .tf-feedback.wrong { color: #ef4444; }
 
-/* --- АУДИРОВАНИЕ --- */
 .listening-container { max-width: 800px; margin: 0 auto; }
 
 .custom-audio-player {
@@ -312,7 +306,6 @@
     border-color: #5c4a3d;
 }
 
-/* Поля ввода для аудирования */
 .blank-input {
     background: transparent;
     border: none;
@@ -331,7 +324,6 @@
 .blank-input.wrong { border-bottom-color: #ef4444; color: #ef4444; }
 [data-theme="dark"] .blank-input { background: transparent; }
 
-/* --- ТОСТ-УВЕДОМЛЕНИЕ В СТИЛЕ САЙТА --- */
 .custom-toast {
     position: fixed;
     left: 50%;
@@ -367,9 +359,6 @@
     box-shadow: 0 10px 30px rgba(0,0,0,0.4);
 }
 
-/* ============================================================
-   АУДИРОВАНИЕ — вопросы (новый формат)
-   ============================================================ */
 .listening-question {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -462,7 +451,6 @@
     transform: scale(0.95);
 }
 
-/* На мобильных — кнопки крупнее */
 @media (max-width: 768px) {
     .order-btn {
         width: 40px;
@@ -471,15 +459,11 @@
     }
 }
 
-/* ============================================================
-   БЛОКИРОВКА КОНТЕНТА (мягкий блюр + компактная плашка сверху)
-   ============================================================ */
 .tab-content.locked-content {
     position: relative;
     overflow: hidden;
 }
 
-/* Блюрим и затемняем всё, кроме плашки */
 .tab-content.locked-content > *:not(.lock-overlay) {
     filter: blur(2px) brightness(0.92);
     opacity: 0.7;
@@ -488,7 +472,6 @@
     transition: filter 0.3s, opacity 0.3s;
 }
 
-/* Плашка сверху, с отступом от краёв вкладки */
 .lock-overlay {
     position: relative;
     z-index: 5;
@@ -553,7 +536,6 @@
     white-space: nowrap;
 }
 
-/* На мобильных — плашка в столбик */
 @media (max-width: 600px) {
     .lock-overlay-inner {
         flex-direction: column;
