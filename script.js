@@ -1,13 +1,7 @@
-// ============================================================
-// ЛОКАЛЬНОЕ ХРАНЕНИЕ (без Firebase)
-// ============================================================
 let currentUserName = localStorage.getItem('current_user_name') || "Студент";
 let currentUserGroup = localStorage.getItem('current_user_group') || "";
 let currentUserEmail = localStorage.getItem('te_current_user') || "";
 
-// ============================================================
-// ПРЕФИКС ПРОГРЕССА (привязка к пользователю)
-// ============================================================
 function progressPrefix() {
     return 'u_' + (currentUserEmail || 'guest') + '_';
 }
@@ -51,8 +45,6 @@ function updateLoginHints() {
 }
 
 function logout() {
-    // Удаляем ТОЛЬКО сессию. Прогресс остаётся под префиксом email
-    // и вернётся при повторном входе под тем же аккаунтом.
     localStorage.removeItem('te_current_user');
     localStorage.removeItem('current_user_name');
     localStorage.removeItem('current_user_group');
@@ -62,12 +54,9 @@ function logout() {
     window.location.reload();
 }
 
-// ============================================================
-// ОТКРЫТЬ ВСЕ ЮНИТЫ И ИТОГОВЫЙ ТЕСТ
-// ============================================================
 const DEV_UNLOCK_ALL = true;
 
-// --- ПЕРЕКЛЮЧЕНИЕ ТЕМЫ ---
+//  ПЕРЕКЛЮЧЕНИЕ ТЕМЫ
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
 
@@ -101,14 +90,14 @@ function updateIcon(theme) {
     }
 }
 
-// --- БУРГЕР ---
+// БУРГЕР
 const burger = document.getElementById('burger');
 const navMenu = document.getElementById('nav-menu');
 if (burger) {
     burger.addEventListener('click', () => { navMenu.classList.toggle('show'); });
 }
 
-// --- НАВИГАЦИЯ ---
+// НАВИГАЦИЯ
 function showPage(pageId, btn) {
     document.getElementById('home-page').style.display = 'none';
     document.getElementById('game-page').style.display = 'none';
@@ -134,7 +123,7 @@ function showPage(pageId, btn) {
     if (pageId === 'profile') updateProfile();
 }
 
-// --- ПРОФИЛЬ ---
+// ПРОФИЛЬ
 function updateProfile() {
     const nameEl = document.getElementById('profile-name');
     const finalTestEl = document.getElementById('profile-final-test');
@@ -188,7 +177,7 @@ function updateProfile() {
     if (certBtn) certBtn.style.display = (finalGradeNum === 5) ? 'block' : 'none';
 }
 
-// --- СЕРТИФИКАТ ---
+// СЕРТИФИКАТ
 function downloadCertificate() {
     const grade = parseInt(pGet('final_test_grade') || '0', 10);
     if (grade !== 5) {
@@ -350,7 +339,7 @@ function downloadCertificate() {
     link.click();
 }
 
-// --- КАРТОЧКИ ЮНИТОВ ---
+// КАРТОЧКИ ЮНИТОВ
 const unitsContainer = document.getElementById('units-container');
 
 function renderUnitCards() {
@@ -401,7 +390,6 @@ function renderUnitCards() {
     }
 }
 
-// --- ПРОВЕРКА ОТКРЫТИЯ ИТОГОВОГО ТЕСТА ---
 function checkFinalTestUnlock() {
     const navBtn = document.getElementById('nav-final-test');
     if (!navBtn) return;
@@ -417,9 +405,7 @@ function checkFinalTestUnlock() {
     }
 }
 
-// ============================================================
 // ИТОГОВЫЙ ТЕСТ
-// ============================================================
 let finalTestQuestions = [];
 let finalTestAnswers = {};
 let finalTestChecked = false;
@@ -456,9 +442,7 @@ function pickRandom(arr, n) {
     return shuffle(arr).slice(0, n);
 }
 
-// ============================================================
-// БАНК ЗАДАНИЙ (ОБЪЯСНЕНИЯ НА АНГЛИЙСКОМ)
-// ============================================================
+// БАНК ЗАДАНИЙ
 const A = (text, correct, explanation) => ({ text, correct, explanation });
 
 const BANK_BLOCK1 = [
@@ -1036,9 +1020,7 @@ const BANK_BLOCK5 = [
     ]}
 ];
 
-// ============================================================
 // СБОРКА ВАРИАНТА
-// ============================================================
 function buildVariant() {
     const selected = [];
     const blocks = [
@@ -1084,9 +1066,7 @@ function buildVariant() {
     return selected;
 }
 
-// ============================================================
-// СОХРАНЕНИЕ / ВОССТАНОВЛЕНИЕ СОСТОЯНИЯ ТЕСТА
-// ============================================================
+// СОХРАНЕНИЕ 
 function saveFinalTestState() {
     const state = {
         questions: finalTestQuestions,
@@ -1115,9 +1095,8 @@ function clearFinalTestState() {
     pRemove('final_test_state');
 }
 
-// ============================================================
+
 // ИНИЦИАЛИЗАЦИЯ
-// ============================================================
 function initFinalTest() {
     const content = document.getElementById('final-test-content');
     const checkBtn = document.getElementById('btn-check-final');
@@ -1597,9 +1576,7 @@ function resetFinalTest() {
     initFinalTest();
 }
 
-// ============================================================
 // МИНИ-ИГРА «НАЙДИ ПАРУ»
-// ============================================================
 const gameBoard = document.getElementById('game-board');
 const gameIntro = document.getElementById('game-intro');
 const gameBoardContainer = document.getElementById('game-board-container');
@@ -1679,9 +1656,6 @@ function resetBoard() {
     lockBoard = false;
 }
 
-// ============================================================
-// ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
-// ============================================================
 document.addEventListener('DOMContentLoaded', () => {
     renderHeaderUser();
     updateLoginHints();
