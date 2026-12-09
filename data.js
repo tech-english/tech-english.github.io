@@ -1,4 +1,4 @@
-// --- НАЗВАНИЯ ЮНИТОВ ---
+// НАЗВАНИЯ ЮНИТОВ
 const unitTitles = [
     "Information technology", "Introduction to computing systems", "Inside the computer", 
     "Computing devices", "Networking", "The user interface", 
@@ -7,7 +7,7 @@ const unitTitles = [
     "Desktop publishing", "Videoconferencing", "E-commerce"
 ];
 
-// --- ДАННЫЕ ЮНИТОВ ---
+// ДАННЫЕ ЮНИТОВ
 const unitData = {
     1: {
         words: [
@@ -535,7 +535,7 @@ const unitData = {
     }
 };
 
-// --- БАЗА СЛОВ ДЛЯ ИГРЫ ---
+// БАЗА СЛОВ ДЛЯ ИГРЫ 
 const fullWordPool = [
     { eng: "code", rus: "код" }, { eng: "data processing", rus: "обработка данных" },
     { eng: "data", rus: "данные" }, { eng: "encoding", rus: "кодирование" },
@@ -614,7 +614,7 @@ const fullWordPool = [
     { eng: "traffic", rus: "трафик" }
 ];
 
-// --- ФАКТЫ ---
+// ФАКТЫ 
 const facts = [
     "Термин «баг» (bug) появился в 1947 году, когда на реле компьютера Mark II нашли настоящего мотылька. С тех пор любую ошибку в программе называют именно так.",
     "Самый первый компьютерный вирус был создан в 1971 году и назывался Creeper. Он не наносил вреда, а просто выводил на экран сообщение: «I'm the creeper, catch me if you can!»",
