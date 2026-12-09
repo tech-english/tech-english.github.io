@@ -25,12 +25,11 @@
                 <nav id="nav-menu">
                     <button onclick="showPage('home', this)" class="active">Главная</button>
                     <button onclick="showPage('game', this)">Мини-игра</button>
-                    <!-- ИЗМЕНЕНО: openFinalTestWithPrompt вместо showPage -->
                     <button id="nav-final-test" onclick="showPage('final-test', this)" class="locked-tab">Итоговый тест</button>
                     <button onclick="showPage('profile', this)">Профиль</button>
                 </nav>
 
-                <!-- БЛОК ПОЛЬЗОВАТЕЛЯ В ШАПКЕ -->
+                
                 <div class="auth-nav" id="header-user-block">
                     <a href="auth.html" id="login-link" class="btn-secondary" style="padding: 8px 16px; text-decoration: none; font-size: 14px;">Вход</a>
                     <div id="user-info" style="display: none; flex-direction: column; align-items: flex-end; gap: 2px; line-height: 1.2;">
@@ -227,7 +226,6 @@
         </footer>
     </div>
 
-    <!-- Основные скрипты сайта -->
     <script src="data.js"></script>
     <script src="script.js"></script>
     <script src="unit.js"></script>
