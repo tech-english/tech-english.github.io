@@ -1,4 +1,3 @@
-/* Переменные (Теплая гамма — приглушённая светлая тема) */
 :root {
     --bg-color: #f5f2ec;
     --card-bg: #faf8f4;
@@ -49,7 +48,6 @@ body {
     overflow-x: hidden;
 }
 
-/* --- ЖИВОЙ ФОН --- */
 .bg-grid {
     position: fixed;
     top: -50%; left: -50%; width: 200%; height: 200%;
@@ -100,7 +98,6 @@ body {
     100% { transform: translate(100px, -100px) rotate(360deg); }
 }
 
-/* Шапка */
 header {
     display: flex;
     justify-content: space-between;
@@ -115,7 +112,6 @@ header {
 }
 [data-theme="dark"] header { background-color: rgba(42, 34, 29, 0.85); }
 
-/* --- ЛОГО --- */
 .logo {
     font-size: 24px;
     font-weight: 800;
@@ -141,7 +137,6 @@ nav button.active { background-color: var(--primary); color: #fff; box-shadow: 0
 .burger { display: none; cursor: pointer; flex-direction: column; gap: 6px; }
 .burger .line { width: 25px; height: 2px; background: var(--text-color); border-radius: 2px; transition: 0.3s; }
 
-/* Главная (Баннер) */
 .hero-text {
     width: 100vw;
     position: relative;
@@ -180,11 +175,9 @@ nav button.active { background-color: var(--primary); color: #fff; box-shadow: 0
 .subtitle { font-size: 20px; color: #6b4a1f; max-width: 800px; margin: 0 auto; line-height: 1.6; }
 [data-theme="dark"] .subtitle { color: #fde68a; }
 
-/* --- КОНТЕЙНЕР ДЛЯ ЮНИТОВ НА ГЛАВНОЙ --- */
 .content-container { max-width: 1100px; margin: 0 auto; padding: 0 40px 60px; }
 h2 { font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 40px; color: var(--text-color); padding-top: 40px;}
 
-/* Карточки юнитов на главной */
 .units-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
 .unit-card { background: var(--card-bg); border-radius: 20px; padding: 30px 20px; text-align: center; border: 1px solid var(--border-color); cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.03); position: relative; z-index: 1; }
 .unit-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px var(--glow-2); border-color: var(--accent); }
@@ -193,13 +186,11 @@ h2 { font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 40px;
 .unit-card.locked { opacity: 0.6; cursor: not-allowed; background: var(--nav-hover); }
 .unit-card.locked:hover { transform: none; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-color: var(--border-color); }
 
-/* Игра */
 main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 1; }
 .game-intro { background: var(--card-bg); padding: 50px; border-radius: 24px; max-width: 650px; margin: 0 auto; text-align: center; border: 1px solid var(--border-color); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
 .game-intro h2 { margin-bottom: 10px; font-size: 28px; padding-top: 0; }
 .game-intro > p { color: var(--text-muted); margin-bottom: 30px; font-size: 16px; }
 
-/* Шаги */
 .steps-container { display: flex; justify-content: space-between; margin-bottom: 30px; gap: 15px; }
 .step { background: var(--nav-hover); padding: 20px; border-radius: 16px; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .step-number { width: 40px; height: 40px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
@@ -207,7 +198,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
 
 .fact-box { background: var(--glow-1); border-left: 4px solid var(--primary); padding: 20px; border-radius: 12px; text-align: left; color: var(--text-color); font-size: 15px; margin-bottom: 30px; line-height: 1.6; }
 
-/* Кнопки */
 .btn-primary {
     background: linear-gradient(135deg, var(--primary), var(--accent));
     background-size: 200% 200%;
@@ -229,7 +219,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
 .btn-secondary { background-color: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 14px 24px; font-size: 16px; font-weight: 600; border-radius: 12px; cursor: pointer; transition: 0.2s; }
 .btn-secondary:hover { background-color: var(--nav-hover); }
 
-/* --- СЕТКА ИГРЫ (как в самом первом style.css) --- */
 .game-board-container { width: 100%; max-width: 900px; margin: 0 auto; }
 .game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; max-width: 900px; margin: 0 auto 30px; perspective: 1000px; }
 .card { width: 100%; min-width: 140px; min-height: 140px; aspect-ratio: 1 / 1; height: auto; cursor: pointer; position: relative; transform-style: preserve-3d; transition: transform 0.6s; }
@@ -242,7 +231,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
 @keyframes fadeOutFace { 0% { opacity: 1; } 100% { opacity: 0; } }
 .game-controls { display: flex; justify-content: center; gap: 15px; }
 
-/* Профиль */
 .profile-card { background: var(--card-bg); padding: 40px; border-radius: 24px; max-width: 600px; margin: 0 auto; border: 1px solid var(--border-color); position: relative; z-index: 1; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
 .profile-header { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; }
 .avatar-letter { width: 120px; height: 120px; background: linear-gradient(135deg, var(--banner-grad-1), var(--banner-grad-2)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #6b4a1f; font-size: 52px; font-weight: 800; flex-shrink: 0; box-shadow: 0 10px 20px var(--glow-1); text-transform: uppercase; user-select: none; }
@@ -252,7 +240,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
 .progress-bar { width: 100%; height: 14px; background: var(--nav-hover); border-radius: 10px; overflow: hidden; }
 .progress-fill { height: 100%; background: var(--primary); border-radius: 10px; transition: width 0.5s; }
 
-/* Мобильная версия (как в самом первом style.css) */
 @media (max-width: 768px) {
     header { padding: 15px 20px; }
     .burger { display: flex; }
@@ -269,7 +256,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
     .content-container { padding: 0 20px 40px; }
 }
 
-/* --- Подвал --- */
 .page-wrapper { display: flex; flex-direction: column; min-height: 100vh; }
 .page-wrapper > main { flex: 1; }
 
@@ -296,9 +282,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
     .footer-brand p { margin: 0 auto; }
 }
 
-/* ============================================================
-   ИТОГОВЫЙ ТЕСТ — ЛИСТОК В КЛЕТКУ (аккуратный стиль)
-   ============================================================ */
 .final-test-container {
     max-width: 900px;
     margin: 40px auto;
@@ -467,7 +450,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
 .test-option:hover { border-color: #e0a23e; background: rgba(224, 162, 62, 0.08); }
 .test-option.selected { border-color: #e0a23e; background: rgba(224, 162, 62, 0.15); font-weight: 600; }
 
-/* Правильные/неправильные — прозрачная заливка, тёмный текст в светлой теме */
 .test-option.correct {
     border: 2px solid rgba(34, 197, 94, 0.6) !important;
     background: rgba(34, 197, 94, 0.08) !important;
@@ -479,7 +461,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
     color: #2a2a2a !important;
 }
 
-/* Тёмная тема — светлый текст на цветном фоне */
 [data-theme="dark"] .test-option.correct {
     background: rgba(34, 197, 94, 0.25) !important;
     border-color: #22c55e !important;
@@ -550,7 +531,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
 .paper-attempts { margin-top: 12px; font-size: 13px; color: #6a6a6a; text-align: center; }
 [data-theme="dark"] .paper-attempts { color: #b0b0b0; }
 
-/* Кнопки «Исправить ошибки» / «Пройти заново» — по центру, не растянуты */
 .paper-footer .btn-secondary,
 #btn-retry-final,
 #btn-fix-final {
@@ -588,9 +568,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
     .final-test-question .question-passage { font-size: 15px; }
 }
 
-/* ============================================================
-   МОБИЛЬНАЯ АДАПТАЦИЯ — ФИНАЛ
-   ============================================================ */
 @media (max-width: 768px) {
 
     .unit-tabs {
@@ -762,24 +739,19 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
         font-size: 13px !important;
     }
 }
-/* ============================================================
-   МОБИЛЬНАЯ ВЕРСИЯ: ШАПКА И ПРОФИЛЬ
-   ============================================================ */
 
-/* 1. Выравниваем имя в шапке на телефоне */
 @media (max-width: 768px) {
     .header-right {
-        gap: 10px; /* уменьшаем расстояние между элементами шапки */
+        gap: 10px;
     }
     
-    /* Блок с именем и группой */
     #user-info {
-        align-items: flex-end; /* прижимаем текст к правому краю */
+        align-items: flex-end; 
         margin-right: 5px;
     }
     
     #user-name-display {
-        font-size: 13px !important; /* чуть меньше шрифт */
+        font-size: 13px !important; 
         line-height: 1.1 !important;
         text-align: right;
     }
@@ -790,14 +762,13 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
         text-align: right;
     }
 
-    /* 2. Уменьшаем и делаем аккуратнее профиль */
     .profile-card {
-        padding: 20px 15px; /* было 40px, делаем меньше отступы */
+        padding: 20px 15px; 
         border-radius: 16px;
     }
 
     .profile-header {
-        flex-direction: row; /* на телефоне лучше в строку, а не в столбик */
+        flex-direction: row; 
         align-items: center;
         gap: 15px;
         text-align: left;
@@ -805,18 +776,18 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
     }
 
     .avatar-letter {
-        width: 70px;  /* уменьшаем аватарку (было 120px) */
+        width: 70px;  
         height: 70px;
-        font-size: 32px; /* уменьшаем букву */
+        font-size: 32px; 
     }
 
     .profile-info h3 {
-        font-size: 20px; /* уменьшаем имя */
+        font-size: 20px; 
         margin-bottom: 6px;
     }
 
     .profile-info p {
-        font-size: 14px; /* уменьшаем текст */
+        font-size: 14px; 
         margin-bottom: 3px;
     }
 
@@ -825,7 +796,6 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
         margin-top: 10px;
     }
 
-    /* Кнопки внутри профиля */
     #btn-certificate, 
     #btn-logout-profile {
         padding: 12px 20px;
@@ -837,9 +807,7 @@ main#game-page, main#profile-page, main#final-test-page { max-width: 1100px; mar
         margin-top: 10px !important;
     }
 }
-/* ============================================================
-   НЕНАВЯЗЧИВАЯ ПОДСКАЗКА О ВХОДЕ
-   ============================================================ */
+
 .login-hint {
     margin: 0 0 16px;
     padding: 10px 14px;
