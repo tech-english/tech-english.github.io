@@ -47,9 +47,6 @@ function openUnit(unitNumber) {
     switchTab('words', null);
 }
 
-/* ============================================================
-   ОВЕРЛЕЙ БЛОКИРОВКИ (блюр + плашка)
-   ============================================================ */
 function applyLockOverlay(tabId, unlocked) {
     const tab = document.getElementById(tabId);
     if (!tab) return;
@@ -161,7 +158,7 @@ function switchTab(tabName, event) {
     }
 }
 
-// --- ТЕСТ ПО СЛОВАМ ---
+// ТЕСТ ПО СЛОВАМ
 function startVocabTest() {
     const container = document.getElementById('vocab-list');
     const btnStart = document.getElementById('btn-start-test');
@@ -316,7 +313,7 @@ function exitTest() {
     }
 }
 
-// --- ЧТЕНИЕ ---
+// ЧТЕНИЕ
 function renderReading(readingData) {
     if (!readingData) {
         document.getElementById('tab-reading').innerHTML = '<p style="text-align: center; padding: 40px;">Текст для чтения скоро появится.</p>';
@@ -545,7 +542,7 @@ window.selectTF = function(btn, index, value) {
     checkUnitCompletion();
 };
 
-// --- АУДИРОВАНИЕ ---
+// АУДИРОВАНИЕ 
 function renderListening(listeningData) {
     if (!listeningData) {
         document.getElementById('tab-listening').innerHTML = '<p style="text-align: center; padding: 40px;">Аудирование скоро появится.</p>';
@@ -757,7 +754,7 @@ function checkUnitCompletion() {
     }
 }
 
-// --- ТОСТ ---
+// ТОСТ 
 function showToast(message) {
     let toast = document.getElementById('custom-toast');
     if (!toast) {
