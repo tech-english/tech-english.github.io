@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechEnglish | Вход</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .auth-body { min-height:100vh; display:flex; align-items:center; justify-content:center; margin:0; }
+        .auth-wrapper { position:relative; z-index:2; width:100%; max-width:440px; padding:20px; }
+        .auth-card { background:#fff; border-radius:24px; padding:40px 36px 32px; box-shadow:0 20px 60px rgba(0,0,0,.12); border:1px solid rgba(245,158,11,.15); position:relative; }
+        .auth-logo { text-align:center; font-size:28px; font-weight:800; margin-bottom:28px; }
+        .auth-tabs { display:flex; background:rgba(0,0,0,.04); border-radius:12px; padding:4px; margin-bottom:28px; }
+        .auth-tab { flex:1; padding:10px; border:none; background:transparent; border-radius:9px; font-family:inherit; font-weight:600; font-size:15px; color:#7a6a5a; cursor:pointer; transition:all .2s; }
+        .auth-tab.active { background:#fff; color:#4a3f35; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+        .auth-form .form-group { margin-bottom:18px; }
+        .auth-form label { display:block; font-size:14px; font-weight:600; color:#4a3f35; margin-bottom:6px; }
+        .auth-form input { width:100%; padding:13px 16px; border:2px solid rgba(0,0,0,.08); border-radius:12px; font-family:inherit; font-size:15px; box-sizing:border-box; transition:border-color .2s; }
+        .auth-form input:focus { outline:none; border-color:#f59e0b; }
+        .form-hint { display:block; color:#9c8e7e; font-size:12px; margin-top:4px; }
+        .auth-error { color:#ef4444; font-size:14px; min-height:20px; margin-bottom:12px; font-weight:500; }
+        .auth-submit { width:100%; padding:14px; font-size:16px; }
+        .auth-hint { text-align:center; font-size:14px; color:#7a6a5a; margin-top:18px; }
+        .auth-hint a { color:#f59e0b; font-weight:600; text-decoration:none; }
+        .auth-back { display:block; text-align:center; margin-top:24px; color:#9c8e7e; font-size:14px; text-decoration:none; }
+        .auth-back:hover { color:#f59e0b; }
+        .auth-theme-toggle { position:absolute; top:16px; right:16px; background:transparent; border:none; color:#9c8e7e; cursor:pointer; padding:6px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+        .auth-theme-toggle:hover { color:#f59e0b; background:rgba(245,158,11,.1); }
+        [data-theme="dark"] .auth-card { background:#2a2520; border-color:rgba(245,158,11,.25); }
+        [data-theme="dark"] .auth-tabs { background:rgba(255,255,255,.06); }
+        [data-theme="dark"] .auth-tab { color:#b8a898; }
+        [data-theme="dark"] .auth-tab.active { background:#3a342e; color:#fdfbf7; }
+        [data-theme="dark"] .auth-form label { color:#fdfbf7; }
+        [data-theme="dark"] .auth-form input { background:#1f1b17; border-color:rgba(255,255,255,.1); color:#fdfbf7; }
+        [data-theme="dark"] .auth-hint { color:#b8a898; }
+        [data-theme="dark"] .auth-back { color:#9c8e7e; }
+    </style>
+</head>
+<body class="auth-body">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <button class="auth-theme-toggle" id="auth-theme-toggle" title="Переключить тему">
+                <svg id="auth-theme-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+
+            <div class="auth-logo"><span class="logo-tech">Tech</span><span class="logo-eng">English</span><span class="logo-dot">.</span></div>
+
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active" onclick="switchTab('login')">Вход</button>
+                <button id="tab-register" class="auth-tab" onclick="switchTab('register')">Регистрация</button>
+            </div>
+
+            <form id="form-login" class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" placeholder="name@gmail.com" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="login-password" placeholder="Введите пароль" autocomplete="current-password" required>
+                </div>
+                <div id="login-error" class="auth-error"></div>
+                <button type="submit" class="btn-primary auth-submit">Войти</button>
+                <p class="auth-hint">Нет аккаунта? <a href="#" onclick="switchTab('register'); return false;">Зарегистрируйтесь</a></p>
+            </form>
+
+            <form id="form-register" class="auth-form" style="display:none;" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Фамилия Имя</label>
+                    <input type="text" id="reg-name" placeholder="Иванов Иван" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Группа</label>
+                    <input type="text" id="reg-group" placeholder="ИС-5-23" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="reg-email" placeholder="name@gmail.com" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="reg-password" placeholder="Минимум 6 символов" autocomplete="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label>Повторите пароль</label>
+                    <input type="password" id="reg-password2" placeholder="Ещё раз" autocomplete="new-password" required>
+                </div>
+                <div id="register-error" class="auth-error"></div>
+                <button type="submit" class="btn-primary auth-submit">Создать аккаунт</button>
+                <p class="auth-hint">Уже есть аккаунт? <a href="#" onclick="switchTab('login'); return false;">Войдите</a></p>
+            </form>
+
+            <a href="index.html" class="auth-back">← Вернуться на главную</a>
+        </div>
+    </div>
+
+    <script>
+    // ===== ТЕМА =====
+    const themeIconSVG = {
+        sun: '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>',
+        moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'
+    };
+    const authThemeToggle = document.getElementById('auth-theme-toggle');
+    const authThemeIcon = document.getElementById('auth-theme-icon');
+
+    function applyTheme(theme) {
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            if (authThemeIcon) authThemeIcon.innerHTML = themeIconSVG.moon;
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            if (authThemeIcon) authThemeIcon.innerHTML = themeIconSVG.sun;
+        }
+    }
+
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    if (authThemeToggle) {
+        authThemeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const next = isDark ? 'light' : 'dark';
+            localStorage.setItem('theme', next);
+            applyTheme(next);
+        });
+    }
+
+    // ===== ЛОКАЛЬНАЯ БАЗА ПОЛЬЗОВАТЕЛЕЙ =====
+    function getUsers() {
+        try {
+            return JSON.parse(localStorage.getItem('te_users') || '{}');
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveUsers(users) {
+        localStorage.setItem('te_users', JSON.stringify(users));
+    }
+
+    // ===== ХЕШИРОВАНИЕ ПАРОЛЯ =====
+    function hashPassword(password) {
+        const salt = "TechEnglish_Salt_2026";
+        return btoa(unescape(encodeURIComponent(salt + password + salt)));
+    }
+
+    // ===== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК =====
+    function switchTab(tab) {
+        const isLogin = tab === 'login';
+        document.getElementById('tab-login').classList.toggle('active', isLogin);
+        document.getElementById('tab-register').classList.toggle('active', !isLogin);
+        document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
+        document.getElementById('form-register').style.display = isLogin ? 'none' : 'block';
+        document.getElementById('login-error').textContent = '';
+        document.getElementById('register-error').textContent = '';
+    }
+
+    // ===== ВХОД =====
+    function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const pass = document.getElementById('login-password').value;
+        const err = document.getElementById('login-error');
+        err.textContent = '';
+
+        const users = getUsers();
+        const user = users[email];
+
+        // Поддерживаем и старый формат (plain), и новый (hash)
+        const passOk = user && (
+            user.passwordHash === hashPassword(pass) ||
+            (user.password === pass)
+        );
+
+        if (!user || !passOk) {
+            err.textContent = 'Неверный email или пароль.';
+            return;
+        }
+
+        localStorage.setItem('te_current_user', email);
+        localStorage.setItem('current_user_name', user.name);
+        localStorage.setItem('current_user_group', user.group || '');
+        window.location.href = 'index.html';
+    }
+
+    // ===== РЕГИСТРАЦИЯ =====
+    function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim().replace(/\s+/g, ' ');
+        const group = document.getElementById('reg-group').value.trim();
+        const email = document.getElementById('reg-email').value.trim().toLowerCase();
+        const pass = document.getElementById('reg-password').value;
+        const pass2 = document.getElementById('reg-password2').value;
+        const err = document.getElementById('register-error');
+        err.textContent = '';
+
+        const nameRegex = /^[А-ЯЁA-Z][а-яёa-z]+ [А-ЯЁA-Z][а-яёa-z]+$/;
+        if (!nameRegex.test(name)) {
+            err.textContent = 'Введите «Фамилия Имя» с большой буквы, только буквы.';
+            return;
+        }
+
+        if (!group) {
+            err.textContent = 'Введите группу.';
+            return;
+        }
+
+        if (pass !== pass2) { err.textContent = 'Пароли не совпадают.'; return; }
+        if (pass.length < 6) { err.textContent = 'Пароль короче 6 символов.'; return; }
+
+        const users = getUsers();
+        if (users[email]) {
+            err.textContent = 'Этот email уже зарегистрирован.';
+            return;
+        }
+
+        users[email] = {
+            name: name,
+            group: group,
+            passwordHash: hashPassword(pass),
+            createdAt: new Date().toISOString()
+        };
+        saveUsers(users);
+
+        localStorage.setItem('te_current_user', email);
+        localStorage.setItem('current_user_name', name);
+        localStorage.setItem('current_user_group', group);
+        window.location.href = 'index.html';
+    }
+    </script>
+</body>
+</html>
